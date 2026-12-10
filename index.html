@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K.D.B. Shavindi | IT Project Management Portfolio</title>
+    <meta name="description" content="Project Management Portfolio of K.D.B. Shavindi — Agile Scrum Delivery, Risk Governance, SDLC Planning, and Full-Stack Technical Case Studies.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom Portfolio Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Ambient Glow Layer -->
+    <div class="ambient-bg">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand">
+                Shavindi<span class="brand-dot">.PM</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">PM Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#artifacts">PM Artifacts</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="linkedin-banner-studio.html" class="btn btn-outline btn-sm" title="Generate LinkedIn Post Banner">
+                    <i class="fab fa-linkedin"></i> Banner Studio
+                </a>
+                <a href="resume.html" class="btn btn-primary btn-sm">
+                    <i class="fas fa-file-pdf"></i> Resume / CV
+                </a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <header id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        Hello, Welcome to My Project Management Portfolio
+                    </div>
+
+                    <h1 class="hero-title">
+                        K.D.B. <span class="accent">Shavindi</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Aspiring <span>IT Project Manager</span> &amp; Agile Scrum Practitioner
+                    </p>
+
+                    <p class="hero-desc">
+                        Industrial Information Technology undergraduate at <strong>Uva Wellassa University of Sri Lanka</strong> bridging software engineering with structured project governance. Experienced in leading Scrum sprint cycles, scope &amp; WBS planning, risk mitigation, and end-to-end delivery of full-stack PostgreSQL, React, Node.js, and GIS platforms.
+                    </p>
+
+                    <div class="hero-ctas">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-briefcase"></i> Explore Case Studies
+                        </a>
+                        <a href="#artifacts" class="btn btn-outline">
+                            <i class="fas fa-diagram-project"></i> View PM Artifacts
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <i class="fas fa-paper-plane"></i> Contact Me
+                        </a>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a href="mailto:kdbshavindi1@gmail.com" class="social-pill">
+                            <i class="fas fa-envelope" style="color: var(--accent-orange);"></i> kdbshavindi1@gmail.com
+                        </a>
+                        <a href="#contact" class="social-pill" onclick="copyText('https://www.linkedin.com', 'LinkedIn ready — add your profile URL in Contact!')">
+                            <i class="fab fa-linkedin" style="color: #38bdf8;"></i> LinkedIn Ready
+                        </a>
+                        <a href="resume.html" class="social-pill">
+                            <i class="fas fa-graduation-cap" style="color: #10b981;"></i> B.Sc. IIT (UWU)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Profile Ring Showcase -->
+                <div class="hero-visual">
+                    <div class="profile-ring-outer">
+                        <div class="profile-ring-inner">
+                            <img id="hero-profile-img" class="profile-img" src="profile.jpg" alt="K.D.B. Shavindi Portrait"
+                                 onload="this.style.display='block'; document.getElementById('profile-monogram').style.display='none';"
+                                 onerror="this.style.display='none'; document.getElementById('profile-monogram').style.display='flex';">
+                            <div id="profile-monogram" class="profile-monogram">
+                                <div class="monogram-circle">KS</div>
+                                <div class="monogram-label">K.D.B. Shavindi</div>
+                                <div class="monogram-sub">IT Project Management</div>
+                            </div>
+                        </div>
+
+                        <div class="floating-chip chip-top-right">
+                            <i class="fas fa-arrows-spin"></i>
+                            <span>Agile Scrum Delivery</span>
+                        </div>
+
+                        <div class="floating-chip chip-bottom-left">
+                            <i class="fas fa-shield-halved"></i>
+                            <span>Risk &amp; SDLC Governance</span>
+                        </div>
+
+                        <div class="floating-chip chip-bottom-right">
+                            <i class="fas fa-check-double"></i>
+                            <span>UAT &amp; QA Alignment</span>
+                        </div>
+                    </div>
+
+                    <label class="photo-upload-hint" for="photo-file-input" title="Preview your own portrait photo inside the portfolio">
+                        <i class="fas fa-camera"></i> Preview with your photo (or add <code>profile.jpg</code>)
+                        <input type="file" id="photo-file-input" accept="image/*" style="display: none;">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Executive Metrics Strip -->
+            <div class="metrics-strip">
+                <div class="metric-card">
+                    <div class="metric-value">02</div>
+                    <div class="metric-label">Enterprise Full-Stack Platforms Governed &amp; Delivered</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">04</div>
+                    <div class="metric-label">Agile Scrum Sprints Planned, Tracked &amp; Closed</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">16+</div>
+                    <div class="metric-label">Core Modules, REST APIs &amp; DB Tables Orchestrated</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">Dockerized Reproducibility &amp; UAT Sign-off</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         ABOUT & PM COMPETENCIES
+         ===================================================================== -->
+    <section id="about" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">01 // EXECUTIVE PROFILE</span>
+                <h2 class="section-title">Structured Delivery Meets Technical Fluency</h2>
+                <p class="section-subtitle">
+                    Combining hands-on software architecture experience with disciplined project management practices to take complex systems from requirements discovery to production deployment.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="edu-card">
+                    <h3><i class="fas fa-university"></i> Academic &amp; Leadership Foundation</h3>
+
+                    <div class="edu-meta">
+                        <div class="edu-degree">B.Sc. in Industrial Information Technology (IIT)</div>
+                        <div class="edu-uni">Uva Wellassa University of Sri Lanka</div>
+                        <div class="edu-details">
+                            Department of Computer Science and Informatics • Faculty of Applied Sciences<br>
+                            Student ID: <code>UWU/IIT/22/025</code> • Group IIT-19 Core Contributor
+                        </div>
+                    </div>
+
+                    <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 16px;">
+                        My background in Industrial IT trains me to bridge business operations and software engineering. Whether coordinating a 4-member Agile Scrum team under academic supervisors or architecting multi-stakeholder conservation decision platforms, I focus on:
+                    </p>
+
+                    <ul class="pm-highlights" style="margin-bottom: 0;">
+                        <li>Translating ambiguous operational pain points into clear SRS requirements, ER diagrams, and prioritized Product Backlogs.</li>
+                        <li>Running structured Scrum ceremonies — Sprint Planning, Backlog Refinement, Sprint Reviews, and Retrospectives.</li>
+                        <li>Aligning engineering deliverables with Gantt timelines, UAT verification, and clean Dockerized handovers.</li>
+                    </ul>
+                </div>
+
+                <div class="competency-grid">
+                    <div class="competency-card">
+                        <div class="competency-icon"><i class="fas fa-sitemap"></i></div>
+                        <h4>Scope &amp; WBS Planning</h4>
+                        <p>Breaking complex business workflows into clear Work Breakdown Structures, user stories, and sprint milestones.</p>
+                    </div>
+                    <div class="competency-card">
+                        <div class="competency-icon"><i class="fas fa-rotate"></i></div>
+                        <h4>Agile Scrum Execution</h4>
+                        <p>Iterative sprint delivery across design, core API build, smart integrations, predictive analytics, and deployment.</p>
+                    </div>
+                    <div class="competency-card">
+                        <div class="competency-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <h4>Risk &amp; Change Control</h4>
+                        <p>Proactive mitigation of offline connectivity, data security, schedule slippage, and scope creep via risk matrices.</p>
+                    </div>
+                    <div class="competency-card">
+                        <div class="competency-icon"><i class="fas fa-users-gear"></i></div>
+                        <h4>Stakeholder Alignment</h4>
+                        <p>Coordinating expectations across supervisors, technical peers, administrators, field officers, and end-customers.</p>
+                    </div>
+                    <div class="competency-card">
+                        <div class="competency-icon"><i class="fas fa-vial-circle-check"></i></div>
+                        <h4>QA &amp; UAT Governance</h4>
+                        <p>Ensuring release quality through structured Unit, Integration, API, and User Acceptance Testing protocols.</p>
+                    </div>
+                    <div class="competency-card">
+                        <div class="competency-icon"><i class="fas fa-cubes"></i></div>
+                        <h4>Technical PM Literacy</h4>
+                        <p>Fluent in REST APIs, PostgreSQL schemas, RBAC security, Git workflows, and Docker Compose orchestration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PM SKILLS & TOOLSTACK
+         ===================================================================== -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">02 // CAPABILITIES</span>
+                <h2 class="section-title">Project Management Skills &amp; Toolstack</h2>
+                <p class="section-subtitle">
+                    A balanced toolkit spanning Agile methodologies, operational governance artifacts, and modern software infrastructure.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-pillar">
+                    <div class="skill-pillar-header">
+                        <div class="skill-pillar-icon icon-orange"><i class="fas fa-clipboard-list"></i></div>
+                        <h3>Methodologies &amp; Governance</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Agile Scrum</span>
+                        <span class="skill-tag">SDLC Lifecycle</span>
+                        <span class="skill-tag">Sprint Planning</span>
+                        <span class="skill-tag">Product Backlog Grooming</span>
+                        <span class="skill-tag">Work Breakdown Structure (WBS)</span>
+                        <span class="skill-tag">Risk Register &amp; Triage</span>
+                        <span class="skill-tag">RACI Matrix</span>
+                        <span class="skill-tag">Requirement Engineering (SRS)</span>
+                        <span class="skill-tag">UAT &amp; Release Sign-off</span>
+                    </div>
+                </div>
+
+                <div class="skill-pillar">
+                    <div class="skill-pillar-header">
+                        <div class="skill-pillar-icon icon-blue"><i class="fas fa-chart-gantt"></i></div>
+                        <h3>Planning &amp; Collaboration Tools</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Gantt Chart Scheduling</span>
+                        <span class="skill-tag">Jira / Trello / Kanban</span>
+                        <span class="skill-tag">Git &amp; GitHub Versioning</span>
+                        <span class="skill-tag">UML (ER, Class, Use Case)</span>
+                        <span class="skill-tag">Architecture Documentation</span>
+                        <span class="skill-tag">Technical Progress Reporting</span>
+                        <span class="skill-tag">REST API Testing (PowerShell/cURL)</span>
+                        <span class="skill-tag">Stakeholder Presentations</span>
+                    </div>
+                </div>
+
+                <div class="skill-pillar">
+                    <div class="skill-pillar-header">
+                        <div class="skill-pillar-icon icon-green"><i class="fas fa-layer-group"></i></div>
+                        <h3>Technical Fluency (IT PM Edge)</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python (FastAPI / SQLAlchemy)</span>
+                        <span class="skill-tag">Node.js REST APIs</span>
+                        <span class="skill-tag">React.js &amp; Tailwind CSS</span>
+                        <span class="skill-tag">PostgreSQL 16 &amp; Alembic</span>
+                        <span class="skill-tag">Docker &amp; Docker Compose</span>
+                        <span class="skill-tag">Leaflet GIS Mapping</span>
+                        <span class="skill-tag">RBAC &amp; PBKDF2 Security</span>
+                        <span class="skill-tag">IndexedDB Offline Sync</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PROJECTS & CASE STUDIES
+         ===================================================================== -->
+    <section id="projects" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">03 // DELIVERED CASE STUDIES</span>
+                <h2 class="section-title">Flagship Project Management Case Studies</h2>
+                <p class="section-subtitle">
+                    Explore how projects were scoped, planned across sprints, risk-mitigated, and delivered with measurable operational value.
+                </p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Case Studies</button>
+                <button class="filter-btn" data-filter="agile">Agile Scrum Team Delivery</button>
+                <button class="filter-btn" data-filter="dss">Decision Support &amp; GIS</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Case Study 1: ServiceSync -->
+                <article class="project-card" data-category="agile">
+                    <div class="project-banner">
+                        <div class="project-type-row">
+                            <span class="project-badge">AGILE SCRUM • GROUP IIT-19</span>
+                            <span class="project-status"><i class="fas fa-circle-check"></i> 4 Sprints Completed</span>
+                        </div>
+                        <h3>ServiceSync — Smart Job &amp; Inventory Management System</h3>
+                        <div class="project-role">Role: Agile Team Contributor &amp; Core Module Owner (UWU/IIT/22/025)</div>
+                    </div>
+
+                    <div class="project-body">
+                        <p class="project-summary">
+                            End-to-end digital transformation platform built for phone repair centers to replace paper logs with live repair tracking, smart donor-part reuse, unclaimed device ROI salvage analysis, and demand forecasting.
+                        </p>
+
+                        <ul class="pm-highlights">
+                            <li><strong>Sprint Governance:</strong> Executed across 4 structured Scrum sprints aligned with a master Gantt roadmap and supervisor sprint reviews.</li>
+                            <li><strong>Direct Ownership:</strong> Owned User Authentication &amp; RBAC, Job Registration &amp; Management, Smart Reuse Logic, Spare Parts Suggestion, and Technician Management.</li>
+                            <li><strong>Operations &amp; Sustainability Impact:</strong> Reduced manual coordination, introduced live Job-ID tracking + LANKAQR/SMS workflows, and minimized e-waste via component reuse.</li>
+                        </ul>
+
+                        <div class="project-footer">
+                            <div class="tech-mini-tags">
+                                <span class="tech-mini">Scrum</span>
+                                <span class="tech-mini">FastAPI</span>
+                                <span class="tech-mini">React</span>
+                                <span class="tech-mini">PostgreSQL</span>
+                                <span class="tech-mini">Docker</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openCaseStudy('servicesync')">
+                                <i class="fas fa-folder-open"></i> Full PM Case Study
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 2: Sea Turtle Conservation DSS -->
+                <article class="project-card" data-category="dss">
+                    <div class="project-banner">
+                        <div class="project-type-row">
+                            <span class="project-badge">PRODUCT &amp; SDLC LEAD • STCIDSS</span>
+                            <span class="project-status"><i class="fas fa-circle-check"></i> Production Containerized</span>
+                        </div>
+                        <h3>Integrated Sea Turtle Conservation &amp; Decision Support System</h3>
+                        <div class="project-role">Role: End-to-End Product Lead, Systems Architect &amp; Solo PM</div>
+                    </div>
+
+                    <div class="project-body">
+                        <p class="project-summary">
+                            Geospatial Decision Support Platform designed for Sri Lanka coastal conservation agencies (DWC, field rangers, marine patrols, and eco-tourists) combining GIS mapping, AI species identification, and automated nest protection scoring.
+                        </p>
+
+                        <ul class="pm-highlights">
+                            <li><strong>Stakeholder &amp; Risk Design:</strong> Defined 4 distinct RBAC user personas with GPS masking for public tourists vs. exact coordinates for wildlife officers.</li>
+                            <li><strong>Resilience Engineering:</strong> Planned Dual-Sync persistence (PostgreSQL 16 + browser IndexedDB) to mitigate low coastal network connectivity risks.</li>
+                            <li><strong>Security Governance:</strong> Enforced PBKDF2-HMAC-SHA256 hashing (10,000 iterations), rate-limiting lockouts, and full security audit logging.</li>
+                        </ul>
+
+                        <div class="project-footer">
+                            <div class="tech-mini-tags">
+                                <span class="tech-mini">DSS Matrix</span>
+                                <span class="tech-mini">Node.js</span>
+                                <span class="tech-mini">Leaflet GIS</span>
+                                <span class="tech-mini">PostgreSQL 16</span>
+                                <span class="tech-mini">Docker</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openCaseStudy('stcidss')">
+                                <i class="fas fa-folder-open"></i> Full PM Case Study
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         INTERACTIVE PM ARTIFACTS HUB
+         ===================================================================== -->
+    <section id="artifacts" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">04 // PROJECT MANAGEMENT ARTIFACTS</span>
+                <h2 class="section-title">Live Governance, Planning &amp; Risk Artifacts</h2>
+                <p class="section-subtitle">
+                    Inspect actual project planning frameworks used to govern delivery timelines, mitigate operational risks, and align cross-functional teams.
+                </p>
+            </div>
+
+            <div class="artifacts-shell">
+                <div class="artifact-tabs" role="tablist">
+                    <button class="artifact-tab active" data-tab="gantt">
+                        <i class="fas fa-calendar-week"></i> 4-Sprint Roadmap (Gantt)
+                    </button>
+                    <button class="artifact-tab" data-tab="risks">
+                        <i class="fas fa-shield-virus"></i> Risk Register
+                    </button>
+                    <button class="artifact-tab" data-tab="raci">
+                        <i class="fas fa-table-cells"></i> RACI Matrix
+                    </button>
+                    <button class="artifact-tab" data-tab="velocity">
+                        <i class="fas fa-chart-column"></i> Sprint Delivery &amp; WBS
+                    </button>
+                </div>
+
+                <!-- TAB 1: GANTT ROADMAP -->
+                <div id="tab-gantt" class="artifact-panel active">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+                        <strong>ServiceSync (IIT-19) Master Delivery Schedule:</strong> 4 iterative Scrum sprints mapped to formal academic and engineering milestones.
+                    </p>
+                    <div class="gantt-list">
+                        <div class="gantt-row">
+                            <div>
+                                <div class="gantt-title">Sprint 01: Planning &amp; Architecture</div>
+                                <div class="gantt-sub">SRS, ER/UML Models, PostgreSQL, Docker Setup, RBAC</div>
+                            </div>
+                            <div class="gantt-track">
+                                <div class="gantt-bar" style="left: 0%; width: 25%; background: linear-gradient(90deg, #f97316, #fb923c);">Weeks 1–4</div>
+                            </div>
+                            <span class="status-pill status-done">Completed</span>
+                        </div>
+
+                        <div class="gantt-row">
+                            <div>
+                                <div class="gantt-title">Sprint 02: Core Operations Build</div>
+                                <div class="gantt-sub">Job Registration, Inventory Stock, Smart Reuse Compatibility</div>
+                            </div>
+                            <div class="gantt-track">
+                                <div class="gantt-bar" style="left: 25%; width: 25%; background: linear-gradient(90deg, #0284c7, #38bdf8);">Weeks 5–8</div>
+                            </div>
+                            <span class="status-pill status-done">Completed</span>
+                        </div>
+
+                        <div class="gantt-row">
+                            <div>
+                                <div class="gantt-title">Sprint 03: Smart Integration</div>
+                                <div class="gantt-sub">Live Job Tracker, Web Scraping Valuation, SMS &amp; LANKAQR</div>
+                            </div>
+                            <div class="gantt-track">
+                                <div class="gantt-bar" style="left: 50%; width: 25%; background: linear-gradient(90deg, #8b5cf6, #a855f7);">Weeks 9–12</div>
+                            </div>
+                            <span class="status-pill status-done">Completed</span>
+                        </div>
+
+                        <div class="gantt-row">
+                            <div>
+                                <div class="gantt-title">Sprint 04: Analytics, QA &amp; Launch</div>
+                                <div class="gantt-sub">Predictive Forecasting, Salvage ROI Engine, UAT &amp; Deployment</div>
+                            </div>
+                            <div class="gantt-track">
+                                <div class="gantt-bar" style="left: 75%; width: 25%; background: linear-gradient(90deg, #059669, #10b981);">Weeks 13–16</div>
+                            </div>
+                            <span class="status-pill status-done">Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: RISK REGISTER -->
+                <div id="tab-risks" class="artifact-panel">
+                    <div class="pm-table-wrap">
+                        <table class="pm-table">
+                            <thead>
+                                <tr>
+                                    <th>Risk ID</th>
+                                    <th>Project &amp; Risk Description</th>
+                                    <th>Severity</th>
+                                    <th>Mitigation Strategy Implemented</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>RSK-01</code></td>
+                                    <td><strong>Coastal Offline Dropouts (STCIDSS):</strong> Field rangers losing internet connectivity during beach patrols.</td>
+                                    <td><span class="risk-badge risk-high">High</span></td>
+                                    <td>Architected Dual-Sync database layer with automatic IndexedDB offline queue &amp; PostgreSQL reconciliation.</td>
+                                    <td><span class="status-pill status-done">Mitigated</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code>RSK-02</code></td>
+                                    <td><strong>Sensitive Nest GPS Exposure (STCIDSS):</strong> Poachers accessing exact nesting coordinates via public portals.</td>
+                                    <td><span class="risk-badge risk-high">High</span></td>
+                                    <td>Enforced strict RBAC coordinate masking for Tourist accounts while preserving exact GIS telemetry for DWC Officers.</td>
+                                    <td><span class="status-pill status-done">Mitigated</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code>RSK-03</code></td>
+                                    <td><strong>Environment Drift Across Team (ServiceSync):</strong> Python/React dependency mismatches across 4 developers.</td>
+                                    <td><span class="risk-badge risk-med">Medium</span></td>
+                                    <td>Standardized multi-container Docker &amp; Docker Compose setup in Sprint 01 with shared `.env.example` templates.</td>
+                                    <td><span class="status-pill status-done">Mitigated</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code>RSK-04</code></td>
+                                    <td><strong>Scope Creep on Salvage &amp; AI Modules:</strong> Complex ML forecasting delaying core CRUD release.</td>
+                                    <td><span class="risk-badge risk-med">Medium</span></td>
+                                    <td>Isolated core Job/Inventory MVP into Sprint 02 and gated Predictive Analytics/Salvage ROI into Sprint 04.</td>
+                                    <td><span class="status-pill status-done">Controlled</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 3: RACI MATRIX -->
+                <div id="tab-raci" class="artifact-panel">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 18px;">
+                        <strong>R</strong> = Responsible &nbsp;|&nbsp; <strong>A</strong> = Accountable &nbsp;|&nbsp; <strong>C</strong> = Consulted &nbsp;|&nbsp; <strong>I</strong> = Informed
+                    </p>
+                    <div class="pm-table-wrap">
+                        <table class="pm-table">
+                            <thead>
+                                <tr>
+                                    <th>Deliverable / Governance Phase</th>
+                                    <th>K.D.B. Shavindi (Module Lead)</th>
+                                    <th>Project Team (IIT-19)</th>
+                                    <th>Supervisors (UWU)</th>
+                                    <th>End Stakeholders</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Requirements Gathering &amp; Backlog Prioritization</td>
+                                    <td><span class="raci-chip raci-r">R</span></td>
+                                    <td><span class="raci-chip raci-r">R</span></td>
+                                    <td><span class="raci-chip raci-a">A</span></td>
+                                    <td><span class="raci-chip raci-c">C</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Authentication, RBAC &amp; Job Management Modules</td>
+                                    <td><span class="raci-chip raci-a">A</span> <span class="raci-chip raci-r">R</span></td>
+                                    <td><span class="raci-chip raci-c">C</span></td>
+                                    <td><span class="raci-chip raci-i">I</span></td>
+                                    <td><span class="raci-chip raci-i">I</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Smart Reuse Compatibility &amp; Technician Workflow</td>
+                                    <td><span class="raci-chip raci-a">A</span> <span class="raci-chip raci-r">R</span></td>
+                                    <td><span class="raci-chip raci-c">C</span></td>
+                                    <td><span class="raci-chip raci-c">C</span></td>
+                                    <td><span class="raci-chip raci-c">C</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sprint Reviews &amp; Architecture Validation</td>
+                                    <td><span class="raci-chip raci-r">R</span></td>
+                                    <td><span class="raci-chip raci-r">R</span></td>
+                                    <td><span class="raci-chip raci-a">A</span></td>
+                                    <td><span class="raci-chip raci-i">I</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Unit, Integration &amp; UAT Sign-off</td>
+                                    <td><span class="raci-chip raci-r">R</span></td>
+                                    <td><span class="raci-chip raci-r">R</span></td>
+                                    <td><span class="raci-chip raci-c">C</span></td>
+                                    <td><span class="raci-chip raci-a">A</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 4: SPRINT VELOCITY & WBS -->
+                <div id="tab-velocity" class="artifact-panel">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+                        Sprint execution tracking across core WBS work packages (Planned Scope vs. Verified Completion).
+                    </p>
+                    <div class="velocity-grid">
+                        <div class="velocity-card">
+                            <div class="gantt-title">Sprint 01</div>
+                            <div class="gantt-sub">Architecture &amp; Auth</div>
+                            <div class="velocity-bars">
+                                <div class="v-bar-col">
+                                    <div class="v-bar v-planned" style="height: 82%;"></div>
+                                    <span style="font-size: 0.72rem; color: var(--text-muted);">Plan</span>
+                                </div>
+                                <div class="v-bar-col">
+                                    <div class="v-bar v-done" style="height: 82%;"></div>
+                                    <span style="font-size: 0.72rem; color: var(--accent-amber);">Done</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.82rem; color: var(--accent-green); font-weight: 600;">100% Milestone Met</div>
+                        </div>
+
+                        <div class="velocity-card">
+                            <div class="gantt-title">Sprint 02</div>
+                            <div class="gantt-sub">Jobs &amp; Smart Reuse</div>
+                            <div class="velocity-bars">
+                                <div class="v-bar-col">
+                                    <div class="v-bar v-planned" style="height: 92%;"></div>
+                                    <span style="font-size: 0.72rem; color: var(--text-muted);">Plan</span>
+                                </div>
+                                <div class="v-bar-col">
+                                    <div class="v-bar v-done" style="height: 92%;"></div>
+                                    <span style="font-size: 0.72rem; color: var(--accent-amber);">Done</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.82rem; color: var(--accent-green); font-weight: 600;">100% Milestone Met</div>
+                        </div>
+
+                        <div class="velocity-card">
+                            <div class="gantt-title">Sprint 03</div>
+                            <div class="gantt-sub">Tracking, SMS &amp; QR</div>
+                            <div class="velocity-bars">
+                                <div class="v-bar-col">
+                                    <div class="v-bar v-planned" style="height: 88%;"></div>
+                                    <span style="font-size: 0.72rem; color: var(--text-muted);">Plan</span>
+                                </div>
+                                <div class="v-bar-col">
+                                    <div class="v-bar v-done" style="height: 85%;"></div>
+                                    <span style="font-size: 0.72rem; color: var(--accent-amber);">Done</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.82rem; color: var(--accent-green); font-weight: 600;">97% Delivered On-Time</div>
+                        </div>
+
+                        <div class="velocity-card">
+                            <div class="gantt-title">Sprint 04</div>
+                            <div class="gantt-sub">ML, UAT &amp; Docker</div>
+                            <div class="velocity-bars">
+                                <div class="v-bar-col">
+                                    <div class="v-bar v-planned" style="height: 95%;"></div>
+                                    <span style="font-size: 0.72rem; color: var(--text-muted);">Plan</span>
+                                </div>
+                                <div class="v-bar-col">
+                                    <div class="v-bar v-done" style="height: 95%;"></div>
+                                    <span style="font-size: 0.72rem; color: var(--accent-amber);">Done</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.82rem; color: var(--accent-green); font-weight: 600;">100% UAT Signed-Off</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT & LINKEDIN HUB
+         ===================================================================== -->
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">05 // CONNECT</span>
+                <h2 class="section-title">Let’s Collaborate on Your Next Project</h2>
+                <p class="section-subtitle">
+                    Open to IT Project Management Internships, Associate PM, Scrum Master, Business Analyst, and Software Delivery roles.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 18px;">Direct Channels</h3>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div style="flex: 1;">
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">Personal Email</div>
+                            <div style="font-weight: 600;">kdbshavindi1@gmail.com</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="copyText('kdbshavindi1@gmail.com', 'Email copied!')">Copy</button>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div style="flex: 1;">
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">University Email (UWU)</div>
+                            <div style="font-weight: 600;">iit22025@std.uwu.ac.lk</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="copyText('iit22025@std.uwu.ac.lk', 'University email copied!')">Copy</button>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">Location &amp; Availability</div>
+                            <div style="font-weight: 600;">Sri Lanka • Remote &amp; On-site</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
+                        <a href="resume.html" class="btn btn-primary btn-sm">
+                            <i class="fas fa-file-pdf"></i> Open Printable Resume
+                        </a>
+                        <a href="linkedin-banner-studio.html" class="btn btn-outline btn-sm">
+                            <i class="fas fa-image"></i> Download LinkedIn Banner
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 18px;">Send a Message</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="c-name">Your Name</label>
+                            <input type="text" id="c-name" class="form-control" placeholder="e.g. Hiring Manager / Recruiter" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c-email">Your Email</label>
+                            <input type="email" id="c-email" class="form-control" placeholder="name@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="c-msg">Message</label>
+                            <textarea id="c-msg" class="form-control" rows="4" placeholder="Let's discuss an IT Project Management or Agile Delivery opportunity..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Compose Email Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 <strong>K.D.B. Shavindi</strong> — IT Project Management Portfolio. Built for LinkedIn &amp; GitHub Showcase.</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         CASE STUDY DEEP-DIVE MODAL
+         ===================================================================== -->
+    <div id="case-study-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span id="modal-badge" class="project-badge">CASE STUDY</span>
+                    <h2 id="modal-title" style="font-family: var(--font-display); font-size: 1.5rem; margin-top: 8px;">Project Title</h2>
+                    <div id="modal-role" style="color: var(--accent-blue); font-size: 0.9rem; font-weight: 600;">Role</div>
+                </div>
+                <button class="modal-close" onclick="closeCaseStudy()" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Populated dynamically by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Copied!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

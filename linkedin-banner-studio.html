@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Portfolio Banner Studio | K.D.B. Shavindi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #090b10;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .top-bar {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: #f97316;
+        }
+        .controls {
+            max-width: 1100px;
+            width: 100%;
+            background: #141925;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            min-width: 210px;
+        }
+        .input-group label {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .input-group input {
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: #0b0d12;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #f8fafc;
+            font-size: 0.9rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
+        .btn-outline { background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); }
+        .canvas-wrap {
+            max-width: 1100px;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div>
+            <h1><i class="fab fa-linkedin"></i> LinkedIn Portfolio Mockup Studio</h1>
+            <p style="color: #94a3b8; font-size: 0.88rem;">Generate a crisp laptop-mockup graphic for your LinkedIn launch post (PNG 1600×1000).</p>
+        </div>
+        <a href="index.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+    </div>
+
+    <div class="controls">
+        <div class="input-group">
+            <label>Headline Name</label>
+            <input type="text" id="inp-name" value="K.D.B. Shavindi" oninput="drawBanner()">
+        </div>
+        <div class="input-group">
+            <label>Role Subtitle</label>
+            <input type="text" id="inp-role" value="IT Project Manager | Agile Scrum Practitioner" oninput="drawBanner()">
+        </div>
+        <div class="input-group">
+            <label>Upload Profile Photo (Optional)</label>
+            <input type="file" id="inp-photo" accept="image/*" style="padding: 6px;">
+        </div>
+        <button class="btn btn-primary" onclick="downloadBanner()">
+            <i class="fas fa-download"></i> Download PNG for LinkedIn
+        </button>
+    </div>
+
+    <div class="canvas-wrap">
+        <canvas id="bannerCanvas" width="1600" height="1000"></canvas>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bannerCanvas');
+        const ctx = canvas.getContext('2d');
+        let userImg = null;
+
+        // Try loading profile.jpg if present in the same folder
+        const defaultPhoto = new Image();
+        defaultPhoto.onload = () => { userImg = defaultPhoto; drawBanner(); };
+        defaultPhoto.src = 'profile.jpg';
+
+        document.getElementById('inp-photo').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => { userImg = img; drawBanner(); };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function roundRect(x, y, w, h, r, fill, stroke, lw = 1) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+            if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+            if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+        }
+
+        function drawBanner() {
+            const nameVal = document.getElementById('inp-name').value || 'K.D.B. Shavindi';
+            const roleVal = document.getElementById('inp-role').value || 'IT Project Manager | Agile Scrum Practitioner';
+
+            // 1. Clean Bright Studio Backdrop (matches high-performing LinkedIn post aesthetic)
+            const bg = ctx.createLinearGradient(0, 0, 1600, 1000);
+            bg.addColorStop(0, '#f8fafc');
+            bg.addColorStop(0.55, '#f1f5f9');
+            bg.addColorStop(1, '#e2e8f0');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 1600, 1000);
+
+            // Soft warm ambient circles
+            const orb1 = ctx.createRadialGradient(260, 740, 20, 260, 740, 320);
+            orb1.addColorStop(0, 'rgba(249, 115, 22, 0.20)');
+            orb1.addColorStop(1, 'rgba(249, 115, 22, 0)');
+            ctx.fillStyle = orb1;
+            ctx.fillRect(0, 400, 700, 600);
+
+            const orb2 = ctx.createRadialGradient(1320, 200, 20, 1320, 200, 360);
+            orb2.addColorStop(0, 'rgba(249, 115, 22, 0.14)');
+            orb2.addColorStop(1, 'rgba(249, 115, 22, 0)');
+            ctx.fillStyle = orb2;
+            ctx.fillRect(900, 0, 700, 600);
+
+            // Desk Surface Line at Bottom
+            ctx.fillStyle = '#e5e7eb';
+            ctx.fillRect(0, 825, 1600, 175);
+            ctx.fillStyle = '#d1d5db';
+            ctx.fillRect(0, 825, 1600, 4);
+
+            // 2. Left Editorial Headline
+            ctx.font = '700 18px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#64748b';
+            ctx.fillText('IT PROJECT MANAGEMENT & AGILE DELIVERY', 74, 240);
+
+            ctx.font = '800 88px Outfit';
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText('My PM', 70, 345);
+
+            ctx.fillStyle = '#f97316';
+            ctx.fillText('Portfolio', 70, 435);
+
+            ctx.font = '500 24px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#475569';
+            ctx.fillText('Explore my Scrum sprints, risk matrices,', 74, 495);
+            ctx.fillText('governance artifacts & full-stack case studies.', 74, 530);
+
+            // Accent underline
+            roundRect(74, 560, 110, 8, 4, '#f97316');
+
+            // Mini capability badges left
+            roundRect(74, 605, 365, 52, 26, '#ffffff', '#cbd5e1', 1.5);
+            ctx.font = '700 18px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText('✓  Agile Scrum  •  WBS  •  Risk & UAT', 102, 638);
+
+            // 3. Laptop Mockup Shadow
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+            ctx.beginPath();
+            ctx.ellipse(1040, 848, 470, 26, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Laptop Lid Outer Bezel
+            roundRect(575, 185, 930, 600, 26, '#1e293b', '#334155', 3);
+            // Webcam dot
+            ctx.beginPath();
+            ctx.arc(1040, 206, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#475569';
+            ctx.fill();
+
+            // Laptop Inner Screen (Dark Mode Portfolio UI)
+            roundRect(602, 224, 876, 535, 10, '#090b10', '#0f172a', 1);
+
+            // Inside Screen: Top Navbar
+            ctx.fillStyle = '#0d111a';
+            ctx.fillRect(602, 224, 876, 52);
+            ctx.font = '800 18px Outfit';
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText('Shavindi', 632, 256);
+            ctx.fillStyle = '#f97316';
+            ctx.fillText('.PM', 706, 256);
+
+            ctx.font = '600 13px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('Home     About     PM Skills     Projects     Artifacts', 860, 255);
+            roundRect(1345, 236, 108, 28, 6, '#f97316');
+            ctx.font = '700 12px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('Resume / CV', 1363, 254);
+
+            // Inside Screen: Hero Left Text
+            roundRect(634, 326, 280, 26, 13, 'rgba(249, 115, 22, 0.14)', 'rgba(249, 115, 22, 0.4)', 1);
+            ctx.font = '700 11px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#fb923c';
+            ctx.fillText('●  PROJECT MANAGEMENT PORTFOLIO', 650, 343);
+
+            ctx.font = '800 44px Outfit';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(nameVal, 634, 405);
+
+            ctx.font = '600 19px Outfit';
+            ctx.fillStyle = '#fb923c';
+            ctx.fillText(roleVal, 634, 442);
+
+            ctx.font = '400 14px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('Industrial IT Undergraduate (UWU) bridging software', 634, 480);
+            ctx.fillText('engineering with Agile Scrum sprints, risk governance,', 634, 502);
+            ctx.fillText('and full-stack PostgreSQL & GIS delivery.', 634, 524);
+
+            // Buttons inside mockup
+            roundRect(634, 555, 175, 40, 8, '#f97316');
+            ctx.font = '700 13px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('Explore Case Studies', 656, 580);
+
+            roundRect(822, 555, 135, 40, 8, 'rgba(255,255,255,0.06)', 'rgba(255,255,255,0.18)', 1);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText('PM Artifacts', 850, 580);
+
+            // Bottom Mini Metrics inside mockup
+            const miniStats = [
+                { v: '02', l: 'Flagship Systems' },
+                { v: '04', l: 'Scrum Sprints' },
+                { v: '100%', l: 'Docker & UAT' }
+            ];
+            miniStats.forEach((st, idx) => {
+                const mx = 634 + idx * 145;
+                roundRect(mx, 630, 132, 72, 10, '#141925', 'rgba(255,255,255,0.08)', 1);
+                ctx.font = '800 22px Outfit';
+                ctx.fillStyle = '#f97316';
+                ctx.fillText(st.v, mx + 14, 662);
+                ctx.font = '500 11px "Plus Jakarta Sans"';
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(st.l, mx + 14, 684);
+            });
+
+            // Inside Screen: Glowing Circular Profile Ring
+            const cx = 1265;
+            const cy = 485;
+            const cr = 132;
+
+            const ringGlow = ctx.createRadialGradient(cx, cy, cr - 20, cx, cy, cr + 38);
+            ringGlow.addColorStop(0, 'rgba(249, 115, 22, 0.55)');
+            ringGlow.addColorStop(1, 'rgba(249, 115, 22, 0)');
+            ctx.fillStyle = ringGlow;
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr + 38, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Outer ring stroke
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+            ctx.fillStyle = '#111827';
+            ctx.fill();
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = '#f97316';
+            ctx.stroke();
+
+            if (userImg) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, cr - 5, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(userImg, cx - cr, cy - cr, cr * 2, cr * 2);
+                ctx.restore();
+            } else {
+                ctx.font = '800 62px Outfit';
+                ctx.fillStyle = '#fb923c';
+                ctx.textAlign = 'center';
+                ctx.fillText('KS', cx, cy + 16);
+                ctx.font = '600 13px "Plus Jakarta Sans"';
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillText('IT PROJECT MANAGEMENT', cx, cy + 48);
+                ctx.textAlign = 'left';
+            }
+
+            // Floating chip inside mockup
+            roundRect(1148, 608, 235, 34, 17, 'rgba(17,21,31,0.95)', '#f97316', 1.2);
+            ctx.font = '700 12px "Plus Jakarta Sans"';
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText('✓  Agile Scrum & Risk Governance', 1166, 629);
+
+            // Laptop Base Deck
+            roundRect(515, 785, 1050, 36, 10, '#cbd5e1', '#94a3b8', 1.5);
+            roundRect(965, 785, 150, 12, 5, '#94a3b8');
+        }
+
+        function downloadBanner() {
+            const url = canvas.toDataURL('image/png');
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Shavindi_PM_Portfolio_LinkedIn_Banner.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        window.onload = () => setTimeout(drawBanner, 200);
+    </script>
+</body>
+</html>

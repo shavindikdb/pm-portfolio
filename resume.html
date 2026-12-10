@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K.D.B. Shavindi — IT Project Management Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0f172a;
+            color: #1e293b;
+            padding: 28px 16px;
+            line-height: 1.55;
+        }
+        .toolbar {
+            max-width: 850px;
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-back { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+        .btn-print { background: #f97316; color: #ffffff; }
+        .page {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 42px 46px;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+        }
+        .resume-header {
+            border-bottom: 3px solid #f97316;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+        .resume-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+        .resume-role {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ea580c;
+            margin-top: 2px;
+        }
+        .contact-line {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #0f172a;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin: 22px 0 12px;
+        }
+        .summary { font-size: 13.5px; color: #334155; }
+        .item { margin-bottom: 16px; }
+        .item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .item-title { font-weight: 700; font-size: 14.5px; color: #0f172a; }
+        .item-meta { font-size: 12.5px; font-weight: 600; color: #ea580c; }
+        .item-sub { font-size: 13px; color: #475569; font-weight: 600; margin-bottom: 6px; }
+        ul { padding-left: 18px; font-size: 13px; color: #334155; }
+        li { margin-bottom: 4px; }
+        .skills-cols {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 24px;
+            font-size: 13px;
+        }
+        .skills-cols strong { color: #0f172a; }
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .toolbar { display: none; }
+            .page { box-shadow: none; padding: 20px 26px; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <a href="index.html" class="btn btn-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+        <button onclick="window.print()" class="btn btn-print"><i class="fas fa-print"></i> Save / Print as PDF</button>
+    </div>
+
+    <div class="page">
+        <header class="resume-header">
+            <h1>K.D.B. SHAVINDI</h1>
+            <div class="resume-role">Aspiring IT Project Manager | Agile Scrum Practitioner | Industrial IT Undergraduate</div>
+            <div class="contact-line">
+                <span><i class="fas fa-envelope"></i> kdbshavindi1@gmail.com</span>
+                <span><i class="fas fa-graduation-cap"></i> iit22025@std.uwu.ac.lk</span>
+                <span><i class="fas fa-location-dot"></i> Sri Lanka</span>
+                <span><i class="fas fa-id-badge"></i> Uva Wellassa University (UWU/IIT/22/025)</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Executive Summary</h2>
+            <p class="summary">
+                Detail-oriented Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka with practical leadership and engineering delivery experience across multi-sprint Agile Scrum projects and enterprise decision-support platforms. Skilled in translating operational pain points into structured SRS specifications, Work Breakdown Structures (WBS), Gantt schedules, RACI matrices, Risk Registers, and containerized full-stack deployments.
+            </p>
+        </section>
+
+        <section>
+            <h2>Key Project Management &amp; Delivery Experience</h2>
+
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">ServiceSync — Smart Job &amp; Inventory Management System</span>
+                    <span class="item-meta">Group IIT-19 | 4-Sprint Agile Scrum</span>
+                </div>
+                <div class="item-sub">Core Module Owner &amp; Agile Team Contributor (Python FastAPI, PostgreSQL, React, Docker)</div>
+                <ul>
+                    <li>Collaborated within a 4-member cross-functional team under university supervision across 4 structured Scrum sprints aligned with a 16-week Gantt chart.</li>
+                    <li>Owned end-to-end delivery of <strong>User Authentication &amp; RBAC</strong>, <strong>Job Registration &amp; Management</strong>, <strong>Smart Reuse Compatibility Logic</strong>, <strong>Spare Parts Suggestion</strong>, and <strong>Technician Management</strong>.</li>
+                    <li>Contributed to ER (11 tables), Class, and Use-Case UML design, Sprint Planning/Review ceremonies, and Unit/Integration/UAT verification.</li>
+                    <li>Delivered business sustainability through donor-component reuse recommendations, automated SMS/LANKAQR workflows, and ROI-based salvage evaluation.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">STCIDSS — Integrated Sea Turtle Conservation &amp; Decision Support System</span>
+                    <span class="item-meta">Solo Product &amp; SDLC Lead</span>
+                </div>
+                <div class="item-sub">Systems Architect &amp; Project Lead (Node.js, PostgreSQL 16, IndexedDB, Leaflet GIS, Docker Compose)</div>
+                <ul>
+                    <li>Managed complete project lifecycle from stakeholder persona mapping (Admin, Field Officer, Marine Patrol, Tourist) to multi-container Docker deployment.</li>
+                    <li>Mitigated coastal connectivity risks via a Dual-Sync PostgreSQL + IndexedDB offline architecture and prevented poaching exposure through role-based GPS masking.</li>
+                    <li>Enforced enterprise security governance with PBKDF2-HMAC-SHA256 hashing (10,000 iterations), rate limiting, and audit logging.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">B.Sc. in Industrial Information Technology (IIT)</span>
+                    <span class="item-meta">Undergraduate</span>
+                </div>
+                <div class="item-sub">Department of Computer Science and Informatics, Faculty of Applied Sciences — Uva Wellassa University of Sri Lanka</div>
+                <ul>
+                    <li>Coursework &amp; Applied Focus: Software Project Management, Agile Engineering, System Analysis &amp; Design, Relational Databases, Enterprise Web Systems.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Core Skills &amp; Toolstack</h2>
+            <div class="skills-cols">
+                <div><strong>PM Methodologies:</strong> Agile Scrum, SDLC, Sprint Planning, Backlog Grooming, WBS, Gantt Charts, RACI Matrix, Risk Management, UAT Governance</div>
+                <div><strong>Planning &amp; Design:</strong> SRS Documentation, UML (ER, Class, Use Case), Jira / Trello / Kanban, Git &amp; GitHub Workflows, API Verification</div>
+                <div><strong>Technical Fluency:</strong> Python (FastAPI), Node.js, React.js, PostgreSQL 16, SQLAlchemy, Tailwind CSS, Leaflet GIS</div>
+                <div><strong>Infrastructure &amp; Security:</strong> Docker, Docker Compose, RBAC Access Control, PBKDF2 Cryptography, Dual-Sync Offline Storage</div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
