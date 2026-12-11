@@ -69,7 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollSpy();
     initProjectFilters();
     initArtifactTabs();
-    initPhotoPreview();
     initContactForm();
 });
 
@@ -143,26 +142,6 @@ function initArtifactTabs() {
             const target = document.getElementById(`tab-${tab.dataset.tab}`);
             if (target) target.classList.add('active');
         });
-    });
-}
-
-function initPhotoPreview() {
-    const input = document.getElementById('photo-file-input');
-    const img = document.getElementById('hero-profile-img');
-    const monogram = document.getElementById('profile-monogram');
-    if (!input || !img) return;
-
-    input.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            img.src = ev.target.result;
-            img.style.display = 'block';
-            if (monogram) monogram.style.display = 'none';
-            showToast('Portrait preview updated! Save your image as profile.jpg in this folder for permanent display.');
-        };
-        reader.readAsDataURL(file);
     });
 }
 
