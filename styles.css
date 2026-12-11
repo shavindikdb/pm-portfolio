@@ -688,6 +688,16 @@ body {
     font-size: 1.05rem;
 }
 
+.profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+}
+
+.profile-heading i,
 .education-heading i {
     color: var(--accent-orange);
 }
@@ -704,7 +714,21 @@ body {
     margin-bottom: 18px;
 }
 
+.experience-meta {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
+}
+
 .edu-degree {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--text-primary);
+}
+
+.experience-title {
     font-weight: 700;
     font-size: 1.02rem;
     color: var(--text-primary);
@@ -717,7 +741,20 @@ body {
     margin-top: 2px;
 }
 
+.experience-company {
+    color: var(--accent-amber);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
 .edu-details {
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    margin-top: 6px;
+}
+
+.experience-details {
     color: var(--text-secondary);
     font-size: 0.86rem;
     margin-top: 6px;
