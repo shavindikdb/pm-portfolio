@@ -2,3 +2,6 @@
 Thumbs.db
 *.tmp
 *.log
+/projects/*.zip
+/images/
+/Screenshot_20261130-145956.png
